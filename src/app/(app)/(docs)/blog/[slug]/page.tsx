@@ -60,10 +60,12 @@ export async function generateMetadata({
   const { title, description, image, createdAt, updatedAt } = doc.metadata
 
   const postUrl = `/blog/${doc.slug}`
-  // Without a custom image, Next fills these in from `opengraph-image.tsx`.
-  const ogImages = image
-    ? { url: image, width: 1200, height: 630, alt: title }
-    : undefined
+  const ogImages = {
+    url: image || `${postUrl}/og.png`,
+    width: 1200,
+    height: 630,
+    alt: title,
+  }
 
   return {
     title,
@@ -76,13 +78,13 @@ export async function generateMetadata({
       type: "article",
       publishedTime: new Date(createdAt).toISOString(),
       modifiedTime: new Date(updatedAt || createdAt).toISOString(),
-      ...(ogImages && { images: ogImages }),
+      images: ogImages,
     },
     twitter: {
       card: "summary_large_image",
       site: X_HANDLE,
       creator: X_HANDLE,
-      ...(ogImages && { images: ogImages }),
+      images: ogImages,
     },
   }
 }

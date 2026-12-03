@@ -4,10 +4,11 @@ import { ImageResponse } from "next/og"
 
 import { getBlogPosts, getDocBySlug } from "@/features/doc/data/documents"
 
-// Rendered at build time, one PNG per post, so it works on the static export.
-export const alt = "Blog post"
-export const size = { width: 1200, height: 630 }
-export const contentType = "image/png"
+// Rendered at build time to `/blog/<slug>/og.png`. A route with a `.png` name
+// (not `opengraph-image`) so GitHub Pages serves it as image/png.
+export const dynamic = "force-static"
+
+const size = { width: 1200, height: 630 }
 
 export async function generateStaticParams() {
   return getBlogPosts().map((doc) => ({ slug: doc.slug }))
@@ -20,11 +21,10 @@ const geistMonoRegular = readFileSync(
   join(process.cwd(), "src/assets/fonts/GeistMono-Regular.ttf")
 )
 
-export default async function Image({
-  params,
-}: {
-  params: Promise<{ slug: string }>
-}) {
+export async function GET(
+  _request: Request,
+  { params }: { params: Promise<{ slug: string }> }
+) {
   const { slug } = await params
   const doc = getDocBySlug(slug)
   const title = doc?.metadata.title ?? "Blog"
