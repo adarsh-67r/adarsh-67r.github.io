@@ -4,9 +4,9 @@ import { USER } from "@/features/portfolio/data/user"
 import packageJson from "../../package.json"
 
 /**
- * Reads the Vercel deployment environment variables, which are server-side
- * only — do not import this from a client component. Set them in `.env.local`
- * to exercise the non-development rendering.
+ * Reads the GitHub Actions environment variables, which are server-side only —
+ * do not import this from a client component. Set `GITHUB_ACTIONS=true` and
+ * `GITHUB_SHA` locally to exercise the production rendering.
  */
 
 const SHORT_SHA_LENGTH = 7
@@ -37,15 +37,12 @@ const BUILD_DATE = dateFormatter.format(
 )
 
 function resolveEnvironment(): BuildEnvironment {
-  const vercelEnv = process.env.VERCEL_ENV
-  return vercelEnv === "production" || vercelEnv === "preview"
-    ? vercelEnv
-    : "development"
+  return process.env.GITHUB_ACTIONS === "true" ? "production" : "development"
 }
 
 export function getBuildInfo(): BuildInfo {
   const environment = resolveEnvironment()
-  const commitSha = process.env.VERCEL_GIT_COMMIT_SHA
+  const commitSha = process.env.GITHUB_SHA
 
   return {
     commitShortSha: commitSha?.slice(0, SHORT_SHA_LENGTH) ?? null,

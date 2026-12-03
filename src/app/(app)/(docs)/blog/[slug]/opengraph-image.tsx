@@ -1,0 +1,85 @@
+import { readFileSync } from "node:fs"
+import { join } from "node:path"
+import { ImageResponse } from "next/og"
+
+import { getBlogPosts, getDocBySlug } from "@/features/doc/data/documents"
+
+// Rendered at build time, one PNG per post, so it works on the static export.
+export const alt = "Blog post"
+export const size = { width: 1200, height: 630 }
+export const contentType = "image/png"
+
+export async function generateStaticParams() {
+  return getBlogPosts().map((doc) => ({ slug: doc.slug }))
+}
+
+const geistSemiBold = readFileSync(
+  join(process.cwd(), "src/assets/fonts/Geist-SemiBold.ttf")
+)
+const geistMonoRegular = readFileSync(
+  join(process.cwd(), "src/assets/fonts/GeistMono-Regular.ttf")
+)
+
+export default async function Image({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}) {
+  const { slug } = await params
+  const doc = getDocBySlug(slug)
+  const title = doc?.metadata.title ?? "Blog"
+  const description = doc?.metadata.description ?? ""
+
+  return new ImageResponse(
+    <div tw="flex h-full w-full bg-black text-zinc-50">
+      <div tw="absolute inset-y-0 left-12 flex w-px border border-zinc-800" />
+      <div tw="absolute inset-y-0 right-12 flex w-px border border-zinc-800" />
+      <div tw="absolute inset-x-0 top-12 flex h-px border border-zinc-800" />
+      <div tw="absolute inset-x-0 bottom-12 flex h-px border border-zinc-800" />
+
+      <div
+        tw="absolute top-18 left-18 flex text-zinc-400"
+        style={{ fontFamily: "GeistMono", fontSize: 28 }}
+      >
+        adarsh-67r.github.io
+      </div>
+
+      <div tw="absolute inset-x-0 top-40 bottom-24 flex flex-col justify-end border-t-2 border-zinc-800">
+        <div
+          tw="border-t-2 border-b-2 border-zinc-800 px-18"
+          style={{
+            fontFamily: "GeistSans",
+            fontWeight: 600,
+            fontSize: 64,
+            lineHeight: 1,
+            textWrap: "balance",
+            letterSpacing: "-0.025em",
+          }}
+        >
+          {title}
+        </div>
+
+        {description && (
+          <div
+            tw="border-b-2 border-zinc-800 px-18 py-8 text-zinc-400"
+            style={{
+              fontFamily: "GeistMono",
+              fontSize: 32,
+              lineHeight: 1.25,
+              textWrap: "balance",
+            }}
+          >
+            {description}
+          </div>
+        )}
+      </div>
+    </div>,
+    {
+      ...size,
+      fonts: [
+        { name: "GeistSans", data: geistSemiBold, weight: 600 },
+        { name: "GeistMono", data: geistMonoRegular, weight: 400 },
+      ],
+    }
+  )
+}

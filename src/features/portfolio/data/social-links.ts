@@ -8,8 +8,9 @@ import type { SocialProfile } from "@/features/portfolio/types/social-links"
 export const SOCIAL = {
   x: {
     title: "X",
-    handle: "",
-    href: "",
+    handle: "@adarsh_67r",
+    href: "https://x.com/adarsh_67r",
+    sameAs: true,
   },
   github: {
     title: "GitHub",
