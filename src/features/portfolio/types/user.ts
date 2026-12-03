@@ -10,7 +10,7 @@ export type User = {
   pronouns: string
   bio: string
   /** Short phrases rotated in UI (e.g., homepage flip effect) */
-  flipSentences: string[]
+  taglines: string[]
   /** General location for display */
   address: string
   /** base64 encoded (https://t.io.vn/base64-string-converter) */

@@ -45,6 +45,7 @@ jobs:
         run: pnpm build
         env:
           NEXT_PUBLIC_APP_URL: https://adarsh-67r.github.io
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

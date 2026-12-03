@@ -8,7 +8,7 @@ export const USER: User = {
   gender: "male",
   pronouns: "he/him",
   bio: "Student. Open source. Building things.",
-  flipSentences: [
+  taglines: [
     "Student. Linux enthusiast.",
     "Open source contributor.",
     "Developer.",
