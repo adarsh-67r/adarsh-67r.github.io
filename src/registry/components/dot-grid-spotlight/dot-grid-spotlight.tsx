@@ -1,19 +1,21 @@
 "use client"
 
 import React, { useEffect, useRef } from "react"
+import { useTheme } from "next-themes"
 
+import { resolveColor } from "@/lib/resolve-color"
 import { cn } from "@/lib/utils"
 
 export type DotGridSpotlightProps = {
   /**
    * The base color of the default/inactive dots.
-   * @default "rgba(255, 255, 255, 0.05)"
+   * @default "color-mix(in oklab, var(--nagi-shiro) 5%, transparent)"
    */
   dotColor?: string
 
   /**
    * The color of the active dots when illuminated by the cursor's spotlight.
-   * @default "rgba(255, 255, 255, 0.1)"
+   * @default "color-mix(in oklab, var(--nagi-shiro) 10%, transparent)"
    */
   activeDotColor?: string
 
@@ -62,8 +64,8 @@ export type DotGridSpotlightProps = {
 }
 
 export function DotGridSpotlight({
-  dotColor = "rgba(255, 255, 255, 0.05)",
-  activeDotColor = "rgba(255, 255, 255, 0.1)",
+  dotColor = "color-mix(in oklab, var(--nagi-shiro) 5%, transparent)",
+  activeDotColor = "color-mix(in oklab, var(--nagi-shiro) 10%, transparent)",
   spacing = 10,
   baseRadius = 1,
   activeRadius = 2,
@@ -74,6 +76,7 @@ export function DotGridSpotlight({
 }: DotGridSpotlightProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const mouse = useRef({ x: -1000, y: -1000, isActive: false })
+  const { resolvedTheme } = useTheme()
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -81,6 +84,10 @@ export function DotGridSpotlight({
 
     const ctx = canvas.getContext("2d")
     if (!ctx) return
+
+    // Canvas cannot read CSS variables; resolve once per theme
+    const dot = resolveColor(dotColor, canvas)
+    const activeDot = resolveColor(activeDotColor, canvas)
 
     let width = 0
     let height = 0
@@ -99,13 +106,13 @@ export function DotGridSpotlight({
           const distance = Math.sqrt(dx * dx + dy * dy)
 
           let currentRadius = baseRadius
-          let currentColor = dotColor
+          let currentColor = dot
           let currentAlpha = 1.0
 
           if (mouse.current.isActive && distance < interactionRadius) {
             const factor = 1 - distance / interactionRadius
             currentRadius = baseRadius + (activeRadius - baseRadius) * factor
-            currentColor = activeDotColor
+            currentColor = activeDot
             currentAlpha =
               activeMinAlpha + (activeMaxAlpha - activeMinAlpha) * factor
           }
@@ -192,6 +199,7 @@ export function DotGridSpotlight({
     activeDotColor,
     activeMaxAlpha,
     activeMinAlpha,
+    resolvedTheme,
   ])
 
   const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) => {

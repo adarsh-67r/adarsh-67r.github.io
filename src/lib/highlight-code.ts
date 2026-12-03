@@ -3,6 +3,8 @@ import { LRUCache } from "lru-cache"
 import type { ShikiTransformer } from "shiki"
 import { codeToHtml } from "shiki"
 
+import { nagi, nagiAsa } from "@/lib/themes"
+
 // LRU cache for cross-request caching of highlighted code.
 // Shiki highlighting is CPU-intensive and deterministic, so caching is safe.
 const highlightCache = new LRUCache<string, string>({
@@ -80,8 +82,8 @@ export async function highlightCode(code: string, language: string = "tsx") {
   const html = await codeToHtml(code, {
     lang: language,
     themes: {
-      dark: "vesper",
-      light: "github-light",
+      dark: nagi,
+      light: nagiAsa,
     },
     defaultColor: false,
     transformers: [

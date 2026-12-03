@@ -1,6 +1,6 @@
 import { SITE_INFO } from "@/config/site"
-import { getBlogPosts } from "@/features/doc/data/documents"
 import { markdownResponse } from "@/lib/markdown-response"
+import { getBlogPosts } from "@/features/doc/data/documents"
 
 const allPosts = getBlogPosts()
 

@@ -10,12 +10,7 @@ export const PROJECTS: Project[] = [
       start: "01.2025",
     },
     link: "https://adarsh-67.is-a.dev",
-    skills: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-    ],
+    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     description: "Personal portfolio and blog. Built with Next.js (this site).",
     icon: <GlobeIcon />,
     isExpanded: true,
@@ -27,12 +22,9 @@ export const PROJECTS: Project[] = [
       start: "05.2025",
     },
     link: "https://routemind-ai-app.vercel.app",
-    skills: [
-      "React",
-      "FastAPI",
-      "Supabase",
-    ],
-    description: "AI model routing platform — dispatches requests to the best-suited model (GPT, Claude, Gemini) for quality, speed, and cost.",
+    skills: ["React", "FastAPI", "Supabase"],
+    description:
+      "AI model routing platform — dispatches requests to the best-suited model (GPT, Claude, Gemini) for quality, speed, and cost.",
     icon: <BotIcon />,
   },
 ]

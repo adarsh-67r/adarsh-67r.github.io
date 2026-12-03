@@ -183,13 +183,13 @@ export function SpotlightLogo() {
           gradientUnits="userSpaceOnUse"
         >
           <stop
-            className="dark:[stop-color:#fff]"
-            stopColor="var(--color-zinc-700)"
+            className="dark:[stop-color:var(--nagi-shiro)]"
+            stopColor="var(--nagi-shimo)"
           />
           <stop
-            className="dark:[stop-color:var(--color-zinc-600)]"
+            className="dark:[stop-color:var(--nagi-suna)]"
             offset="1"
-            stopColor="var(--color-zinc-400)"
+            stopColor="var(--nagi-kiri)"
             stopOpacity="0"
           />
         </motion.radialGradient>

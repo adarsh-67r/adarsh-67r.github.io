@@ -45,20 +45,11 @@ import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
 
 import { AdarshMark, getMarkSVG } from "./adarsh-mark"
 import { getWordmarkSVG } from "./adarsh-wordmark"
-import {
-  NewsIcon,
-  SearchIcon,
-} from "./icons"
+import { NewsIcon, SearchIcon } from "./icons"
 import { Button } from "./ui/button"
 import { Kbd, KbdGroup } from "./ui/kbd"
 
-type CommandKind =
-  | "command"
-  | "page"
-  | "link"
-  | "component"
-
-
+type CommandKind = "command" | "page" | "link" | "component"
 
 type CommandLinkItem = {
   title: string
@@ -167,11 +158,9 @@ const OTHER_LINK_ITEMS: CommandLinkItem[] = [
 export function CommandMenu({
   docs,
 
-
   enabledHotkeys = false,
 }: {
   docs: DocPreview[]
-
 
   enabledHotkeys?: boolean
 }) {
@@ -318,8 +307,6 @@ export function CommandMenu({
     [docs]
   )
 
-
-
   const handleLinkHighlight = useCallback((link: CommandLinkItem) => {
     setSelectedCommandKind(link.kind)
   }, [])
@@ -365,8 +352,6 @@ export function CommandMenu({
 
             {componentsGroup}
 
-
-
             <CommandLinkGroup
               heading="Blog"
               links={blogLinks}
@@ -374,8 +359,6 @@ export function CommandMenu({
               onLinkHighlight={handleLinkHighlight}
               onLinkSelect={handleOpenLink}
             />
-
-
 
             <CommandLinkGroup
               heading="Social Links"
@@ -612,8 +595,6 @@ const ENTER_ACTION_LABELS: Record<CommandKind, string> = {
   page: "Go to page",
   link: "Open link",
   component: "Go to component",
-
-
 }
 
 function CommandMenuFooter({

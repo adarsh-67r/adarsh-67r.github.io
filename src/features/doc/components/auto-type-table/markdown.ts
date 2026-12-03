@@ -15,6 +15,7 @@ import {
   rehypeHighlightCode,
   rehypeHighlightCodeRawString,
 } from "@/lib/rehype-code-block"
+import { nagi, nagiAsa } from "@/lib/themes"
 
 export interface MarkdownRenderer {
   renderTypeToHast: (type: string) => Nodes | Promise<Nodes>
@@ -43,8 +44,8 @@ export function markdownRenderer(options?: ShikiOptions): MarkdownRenderer {
         lang: "ts",
         structure: "inline",
         themes: {
-          dark: "vesper",
-          light: "github-light",
+          dark: nagi,
+          light: nagiAsa,
         },
         defaultColor: false,
         ...options,

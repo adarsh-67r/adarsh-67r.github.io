@@ -18,7 +18,6 @@ import type {
 } from "@/registry/components/slide-to-unlock"
 import type { SpinningCircularText } from "@/registry/components/spinning-circular-text"
 import type { StatusButton } from "@/registry/components/status-button"
-
 import type { TimescaleRoot } from "@/registry/components/timescale"
 
 export type AppleHelloEffectProps = Omit<

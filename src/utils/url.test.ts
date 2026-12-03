@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest"
 
 describe("urlToName", () => {
   it("strips https:// scheme", () => {
-    expect(urlToName("https://adarsh-67r.github.io")).toBe("adarsh-67r.github.io")
+    expect(urlToName("https://adarsh-67r.github.io")).toBe(
+      "adarsh-67r.github.io"
+    )
   })
 
   it("strips http:// scheme and keeps path", () => {

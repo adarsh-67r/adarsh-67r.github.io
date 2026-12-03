@@ -8,7 +8,9 @@ type GitHubContributionsResponse = {
 
 export const getCachedContributions = unstable_cache(
   async (username: string) => {
-    const apiUrl = process.env.NEXT_PUBLIC_GITHUB_CONTRIBUTIONS_API_URL || "https://github-contributions-api.jogruber.de/v4"
+    const apiUrl =
+      process.env.NEXT_PUBLIC_GITHUB_CONTRIBUTIONS_API_URL ||
+      "https://github-contributions-api.jogruber.de/v4"
 
     const res = await fetch(`${apiUrl}/${username}?y=last`)
     if (!res.ok) {

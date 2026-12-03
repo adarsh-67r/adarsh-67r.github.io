@@ -1,7 +1,8 @@
+import { resolveColor } from "@/lib/resolve-color"
+
+// p5 1.x only parses hex/rgb, so tokens are resolved to rgba() first
 function getCSSVariable(name: string) {
-  return getComputedStyle(document.documentElement)
-    .getPropertyValue(name)
-    .trim()
+  return resolveColor(`var(${name})`)
 }
 
 function initColors() {

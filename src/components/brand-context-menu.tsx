@@ -63,7 +63,10 @@ export function BrandContextMenu({ children }: { children: React.ReactNode }) {
 
         <ContextMenuItem
           render={
-            <a href="https://assets.adarsh-67r.github.io/adarsh-brand.zip" download />
+            <a
+              href="https://assets.adarsh-67r.github.io/adarsh-brand.zip"
+              download
+            />
           }
         >
           <Download />

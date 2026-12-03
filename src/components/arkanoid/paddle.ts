@@ -1,5 +1,6 @@
 import type p5 from "p5"
 
+import { Colors } from "./colors"
 import {
   PADDLE_HEIGHT,
   PADDLE_SPEED,
@@ -65,7 +66,7 @@ export class Paddle {
         PADDLE_HEIGHT
       )
     } else {
-      this.p.fill("var(--color-zinc-400)")
+      this.p.fill(Colors.mutedForeground)
       this.p.noStroke()
       this.p.rect(this.x, this.y, PADDLE_WIDTH, PADDLE_HEIGHT, 4)
     }

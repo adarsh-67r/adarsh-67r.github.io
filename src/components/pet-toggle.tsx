@@ -4,8 +4,8 @@ import { PawPrint } from "lucide-react"
 
 import { usePet } from "@/hooks/use-pet"
 
-import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip"
 import { Button } from "./ui/button"
+import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip"
 
 export function PetToggle() {
   const { pet, togglePet } = usePet()
@@ -27,10 +27,7 @@ export function PetToggle() {
               className="absolute size-12 pointer-fine:hidden"
               aria-hidden
             />
-            <PawPrint
-              className={on ? undefined : "opacity-40"}
-              aria-hidden
-            />
+            <PawPrint className={on ? undefined : "opacity-40"} aria-hidden />
           </Button>
         }
       />

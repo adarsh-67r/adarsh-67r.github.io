@@ -96,7 +96,7 @@ export function ExperienceItem({ experience }: ExperienceItemProps) {
               aria-hidden
             />
           ) : (
-            <span className="flex size-2 rounded-full bg-zinc-300 dark:bg-zinc-600" />
+            <span className="flex size-2 rounded-full bg-ring" />
           )}
         </div>
 
@@ -120,8 +120,8 @@ export function ExperienceItem({ experience }: ExperienceItemProps) {
             className="relative flex items-center justify-center"
             aria-label="Current Employer"
           >
-            <span className="absolute inline-flex size-3 animate-ping rounded-full bg-sky-500 opacity-50" />
-            <span className="relative inline-flex size-2 rounded-full bg-sky-500" />
+            <span className="absolute inline-flex size-3 animate-ping rounded-full bg-link opacity-50" />
+            <span className="relative inline-flex size-2 rounded-full bg-link" />
           </span>
         )}
       </div>
@@ -267,10 +267,7 @@ export function ExperiencePositionItem({
 function Prose({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
-      className={cn(
-        "prose max-w-none prose-adarsh prose-zinc dark:prose-invert",
-        className
-      )}
+      className={cn("prose max-w-none prose-adarsh", className)}
       {...props}
     />
   )

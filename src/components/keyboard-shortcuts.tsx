@@ -20,6 +20,5 @@ export function KeyboardShortcuts() {
 
   useHotkeys("g>l", () => navigate("/blog", "g>l"))
 
-
   return null
 }

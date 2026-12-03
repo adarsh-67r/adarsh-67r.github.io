@@ -77,8 +77,10 @@ export function ConsentManager({ children }: { children: React.ReactNode }) {
           },
           "dialog.overlay": {
             style: {
-              "--dialog-overlay-background-color": "lab(0% 0 0 / 0.2)",
-              "--dialog-overlay-background-color-dark": "lab(0% 0 0 / 0.4)",
+              "--dialog-overlay-background-color":
+                "color-mix(in oklab, var(--overlay) 20%, transparent)",
+              "--dialog-overlay-background-color-dark":
+                "color-mix(in oklab, var(--overlay) 40%, transparent)",
             },
           },
           "dialog.title": {

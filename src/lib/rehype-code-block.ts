@@ -3,6 +3,7 @@ import rehypePrettyCode from "rehype-pretty-code"
 import { visit } from "unist-util-visit"
 
 import type { UnistNode, UnistTree } from "@/types/unist"
+import { nagi, nagiAsa } from "@/lib/themes"
 
 export function rehypeCodeRawString() {
   return (tree: UnistTree) => {
@@ -26,8 +27,8 @@ export function rehypeCodeRawString() {
 export function rehypeHighlightCode() {
   return rehypePrettyCode({
     theme: {
-      dark: "vesper",
-      light: "github-light-default",
+      dark: nagi,
+      light: nagiAsa,
     },
     keepBackground: false,
     onVisitLine(node: LineElement) {

@@ -23,6 +23,32 @@
 }
 
 @theme inline {
+  /* Nagi palette as utilities (bg-kori, text-fuji …); follows light/dark */
+  --color-yoru: var(--nagi-yoru);
+  --color-umi: var(--nagi-umi);
+  --color-kumo: var(--nagi-kumo);
+  --color-kage: var(--nagi-kage);
+  --color-iwa: var(--nagi-iwa);
+  --color-kiri: var(--nagi-kiri);
+  --color-suna: var(--nagi-suna);
+  --color-hai: var(--nagi-hai);
+  --color-shimo: var(--nagi-shimo);
+  --color-yuki: var(--nagi-yuki);
+  --color-shiro: var(--nagi-shiro);
+  --color-kori: var(--nagi-kori);
+  --color-sora: var(--nagi-sora);
+  --color-kasumi: var(--nagi-kasumi);
+  --color-mizu: var(--nagi-mizu);
+  --color-take: var(--nagi-take);
+  --color-kin: var(--nagi-kin);
+  --color-sabi: var(--nagi-sabi);
+  --color-beni: var(--nagi-beni);
+  --color-fuji: var(--nagi-fuji);
+  --color-haori-kin: var(--nagi-haori-kin);
+  --color-haori-midori: var(--nagi-haori-midori);
+  --color-haori-sabi: var(--nagi-haori-sabi);
+  --color-overlay: var(--overlay);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
@@ -191,7 +217,7 @@
 }
 
 @utility dot-grid {
-  @apply [--pattern-foreground:var(--color-zinc-950)]/5 dark:[--pattern-foreground:var(--color-white)]/5;
+  @apply [--pattern-foreground:var(--color-shiro)]/5;
   @apply bg-[radial-gradient(var(--pattern-foreground)_1px,transparent_0)] bg-size-[8px_8px];
 }
 
@@ -214,6 +240,25 @@
 }
 
 @utility prose-adarsh {
+  /* Nagi prose colors; follow light/dark through the theme tokens */
+  --tw-prose-body: var(--foreground);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-lead: var(--muted-foreground);
+  --tw-prose-links: var(--foreground);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-counters: var(--muted-foreground);
+  --tw-prose-bullets: var(--ring);
+  --tw-prose-hr: var(--line);
+  --tw-prose-quotes: var(--muted-foreground);
+  --tw-prose-quote-borders: var(--line);
+  --tw-prose-captions: var(--muted-foreground);
+  --tw-prose-kbd: var(--foreground);
+  --tw-prose-kbd-shadows: 7 14 22;
+  --tw-prose-code: var(--foreground);
+  --tw-prose-pre-code: var(--code-foreground);
+  --tw-prose-pre-bg: var(--code);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--line);
   @apply prose-headings:font-medium prose-headings:tracking-tight prose-headings:text-pretty md:prose-headings:text-balance prose-h2:text-xl prose-h3:text-lg;
   @apply prose-a:font-normal prose-a:wrap-break-word prose-a:text-foreground prose-a:link-underline;
   @apply prose-code:rounded-md prose-code:border prose-code:bg-muted/50 prose-code:px-1 prose-code:py-px prose-code:text-sm prose-code:font-normal prose-code:before:content-none prose-code:after:content-none retina:prose-code:border-[0.5px];
@@ -248,106 +293,134 @@
   }
 }
 
+/* 凪 Nagi palette (github.com/adarsh-67r/nagi-theme). Nagi Asa in light, Nagi in dark:
+   same names in both, so every token and utility built on these follows the mode. */
 :root {
-  /* white */
-  --background: oklch(1 0 0);
+  --nagi-yoru: #e6ebf2;
+  --nagi-umi: #f4f6fa;
+  --nagi-kumo: #eceff5;
+  --nagi-kage: #e1e6ee;
+  --nagi-iwa: #d4dbe5;
+  --nagi-kiri: #b8c1cd;
+  --nagi-suna: #5b5f67;
+  --nagi-hai: #51545b;
+  --nagi-shimo: #28313d;
+  --nagi-yuki: #141c26;
+  --nagi-shiro: #070e16;
+  --nagi-kori: #205397;
+  --nagi-sora: #295da3;
+  --nagi-kasumi: #3c547c;
+  --nagi-mizu: #2a5a57;
+  --nagi-take: #2b5d3b;
+  --nagi-kin: #6b4e15;
+  --nagi-sabi: #854017;
+  --nagi-beni: #982d20;
+  --nagi-fuji: #713c90;
+  --nagi-haori-kin: #c99a3b;
+  --nagi-haori-midori: #4f8a62;
+  --nagi-haori-sabi: #b0603a;
+}
 
-  /* zinc-950 */
-  --foreground: oklch(0.141 0.005 285.823);
+.dark {
+  --nagi-yoru: #070e16;
+  --nagi-umi: #0a131d;
+  --nagi-kumo: #0f1a26;
+  --nagi-kage: #141c26;
+  --nagi-iwa: #1c2633;
+  --nagi-kiri: #3a4656;
+  --nagi-suna: #5f6773;
+  --nagi-hai: #8d9199;
+  --nagi-shimo: #c3cad6;
+  --nagi-yuki: #e1e2e8;
+  --nagi-shiro: #f4f6fa;
+  --nagi-kori: #a2c9fd;
+  --nagi-sora: #c2dcff;
+  --nagi-kasumi: #bbc7db;
+  --nagi-mizu: #7fc4c0;
+  --nagi-take: #9fd3b0;
+  --nagi-kin: #e8c98a;
+  --nagi-sabi: #f0b08a;
+  --nagi-beni: #ffb4ab;
+  --nagi-fuji: #d6bee4;
+  --nagi-haori-kin: #c99a3b;
+  --nagi-haori-midori: #4f8a62;
+  --nagi-haori-sabi: #b0603a;
+}
 
-  /* zinc-950 */
-  --primary: oklch(0.141 0.005 285.823);
+:root {
+  --overlay: var(--nagi-shiro);
 
-  /* zinc-50 */
-  --primary-foreground: oklch(0.985 0 0);
+  --background: var(--nagi-umi);
 
-  /* zinc-100 */
-  --secondary: oklch(0.967 0.001 286.375);
+  --foreground: var(--nagi-yuki);
 
-  /* zinc-950 */
-  --secondary-foreground: oklch(0.141 0.005 285.823);
+  --primary: var(--nagi-yuki);
 
-  /* zinc-100 */
-  --muted: oklch(0.967 0.001 286.375);
+  --primary-foreground: var(--nagi-umi);
 
-  /* zinc-500 */
-  --muted-foreground: oklch(0.552 0.016 285.938);
+  --secondary: var(--nagi-kage);
 
-  /* white */
-  --card: oklch(1 0 0);
+  --secondary-foreground: var(--nagi-yuki);
 
-  /* zinc-950 */
-  --card-foreground: oklch(0.141 0.005 285.823);
+  --muted: var(--nagi-kage);
 
-  /* white */
-  --popover: oklch(1 0 0);
+  --muted-foreground: var(--nagi-suna);
 
-  /* zinc-950 */
-  --popover-foreground: oklch(0.141 0.005 285.823);
+  --card: var(--nagi-umi);
 
-  /* zinc-100 */
-  --accent: oklch(0.967 0.001 286.375);
+  --card-foreground: var(--nagi-yuki);
+
+  --popover: var(--nagi-umi);
+
+  --popover-foreground: var(--nagi-yuki);
+
+  --accent: var(--nagi-kage);
 
   --accent-muted: color-mix(in oklab, var(--accent) 50%, transparent);
 
-  /* zinc-900 */
-  --accent-foreground: oklch(0.21 0.006 285.885);
+  --accent-foreground: var(--nagi-shimo);
 
-  /* zinc-200 */
-  --border: oklch(0.92 0.004 286.32);
+  --border: var(--nagi-iwa);
 
   /* color-mix */
   --line: color-mix(in oklab, var(--border) 64%, var(--background));
 
-  /* zinc-200 */
-  --input: oklch(0.92 0.004 286.32);
+  --input: var(--nagi-iwa);
 
-  /* zinc-400 */
-  --ring: oklch(0.705 0.015 286.067);
+  --ring: var(--nagi-kiri);
 
-  --info: oklch(0.67 0.17 244.98);
+  --info: var(--nagi-sora);
 
-  /* green-500 */
-  --success: oklch(0.723 0.219 149.579);
+  --success: var(--nagi-take);
 
-  /* red-600 */
-  --destructive: oklch(0.577 0.245 27.325);
+  --destructive: var(--nagi-beni);
 
-  /* blue-700 */
-  --link: oklch(0.488 0.243 264.376);
+  --link: var(--nagi-kori);
 
-  --dimension: color-mix(
-    in oklab,
-    oklch(70.5% 0.015 286.067) 60%,
-    var(--background)
-  );
-  --dimension-foreground: oklch(70.5% 0.015 286.067);
+  --dimension: color-mix(in oklab, var(--nagi-kiri) 60%, var(--background));
+  --dimension-foreground: var(--nagi-kiri);
 
-  /* zinc-50 */
-  --surface: oklch(0.985 0 0);
+  --surface: var(--nagi-kumo);
 
-  /* zinc-950 */
-  --surface-foreground: oklch(0.141 0.005 285.823);
+  --surface-foreground: var(--nagi-yuki);
 
   --code: var(--background);
   --code-foreground: var(--foreground);
-  --code-number: oklch(0.24 0.01 0 / 0.3);
-  --code-highlight: oklch(0.49 0.18 257.61 / 0.06);
+  --code-number: color-mix(in oklab, var(--nagi-shimo) 30%, transparent);
+  --code-highlight: color-mix(in oklab, var(--nagi-kori) 6%, transparent);
 
-  /* zinc-950 */
-  --selection: oklch(0.141 0.005 285.823);
+  --selection: var(--nagi-yuki);
 
-  /* zinc-50 */
-  --selection-foreground: oklch(0.985 0 0);
+  --selection-foreground: var(--nagi-umi);
 
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-primary: oklch(0.21 0.006 285.885);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.705 0.015 286.067);
+  --sidebar: var(--nagi-kumo);
+  --sidebar-foreground: var(--nagi-yuki);
+  --sidebar-primary: var(--nagi-shimo);
+  --sidebar-primary-foreground: var(--nagi-umi);
+  --sidebar-accent: var(--nagi-kage);
+  --sidebar-accent-foreground: var(--nagi-shimo);
+  --sidebar-border: var(--nagi-iwa);
+  --sidebar-ring: var(--nagi-kiri);
 
   --expo-out: linear(
     0 0%,
@@ -368,34 +441,37 @@
     1 100%
   );
 
-  --chart-1: oklch(0.32 0 none);
-  --chart-2: oklch(0.41 0 none);
-  --chart-3: oklch(0.54 0 none);
-  --chart-4: oklch(0.71 0 none);
-  --chart-5: oklch(0.89 0 none);
-  --chart-background: oklch(1 0 0);
-  --chart-foreground: oklch(0.141 0.005 285.823);
-  --chart-foreground-muted: oklch(0.552 0.016 285.938);
+  --chart-1: var(--nagi-shimo);
+  --chart-2: var(--nagi-hai);
+  --chart-3: var(--nagi-suna);
+  --chart-4: var(--nagi-kiri);
+  --chart-5: var(--nagi-iwa);
+  --chart-background: var(--nagi-umi);
+  --chart-foreground: var(--nagi-yuki);
+  --chart-foreground-muted: var(--nagi-suna);
   --chart-line-primary: var(--chart-1);
   --chart-line-secondary: var(--chart-2);
-  --chart-crosshair: oklch(0.705 0.015 286.067);
+  --chart-crosshair: var(--nagi-kiri);
   --chart-grid: color-mix(in oklab, var(--border) 64%, var(--background));
-  --chart-tooltip-background: oklch(1 0 0);
-  --chart-tooltip-foreground: oklch(0.141 0.005 285.823);
-  --chart-tooltip-muted: oklch(0.552 0.016 285.938);
-  --chart-marker-background: oklch(0.97 0.005 260);
-  --chart-marker-border: oklch(0.85 0.01 260);
-  --chart-marker-foreground: oklch(0.3 0.01 260);
-  --chart-ring-background: oklch(0.9 0.005 260 / 0.25);
-  --chart-label: oklch(0.45 0.01 260);
+  --chart-tooltip-background: var(--nagi-umi);
+  --chart-tooltip-foreground: var(--nagi-yuki);
+  --chart-tooltip-muted: var(--nagi-suna);
+  --chart-marker-background: var(--nagi-kage);
+  --chart-marker-border: var(--nagi-kiri);
+  --chart-marker-foreground: var(--nagi-shimo);
+  --chart-ring-background: color-mix(
+    in oklab,
+    var(--nagi-iwa) 25%,
+    transparent
+  );
+  --chart-label: var(--nagi-hai);
 
-  /* Arkanoid — hex because p5 1.x cannot parse oklch() */
-  --dk-background: #ffffff;
-  --dk-foreground: #09090b;
-  --dk-muted-foreground: #a1a1aa;
-  --dk-brick: #a1a1aa;
-  --dk-brick-highlight: rgba(255, 255, 255, 0.5);
-  --dk-brick-shadow: #71717a;
+  --dk-background: var(--nagi-umi);
+  --dk-foreground: var(--nagi-yuki);
+  --dk-muted-foreground: var(--nagi-kiri);
+  --dk-brick: var(--nagi-kiri);
+  --dk-brick-highlight: color-mix(in oklab, var(--nagi-umi) 50%, transparent);
+  --dk-brick-shadow: var(--nagi-suna);
 
   /* Layout */
   --header-height: --spacing(15);
@@ -403,127 +479,105 @@
 }
 
 .dark {
-  /* zinc-950 */
-  --background: oklch(0.141 0.005 285.823);
+  --overlay: var(--nagi-yoru);
 
-  /* zinc-50 */
-  --foreground: oklch(0.985 0 0);
+  --background: var(--nagi-umi);
 
-  /* zinc-50 */
-  --primary: oklch(0.985 0 0);
+  --foreground: var(--nagi-yuki);
 
-  /* zinc-950 */
-  --primary-foreground: oklch(0.141 0.005 285.823);
+  --primary: var(--nagi-yuki);
 
-  /* zinc-800 */
-  --secondary: oklch(0.274 0.006 286.033);
+  --primary-foreground: var(--nagi-umi);
 
-  /* zinc-50 */
-  --secondary-foreground: oklch(0.985 0 0);
+  --secondary: var(--nagi-iwa);
 
-  /* zinc-800 */
-  --muted: oklch(0.274 0.006 286.033);
+  --secondary-foreground: var(--nagi-yuki);
 
-  /* zinc-400 */
-  --muted-foreground: oklch(0.705 0.015 286.067);
+  --muted: var(--nagi-iwa);
 
-  /* zinc-900 */
-  --card: oklch(0.21 0.006 285.885);
+  --muted-foreground: var(--nagi-hai);
 
-  /* zinc-50 */
-  --card-foreground: oklch(0.985 0 0);
+  --card: var(--nagi-kumo);
 
-  /* zinc-900 */
-  --popover: oklch(0.21 0.006 285.885);
+  --card-foreground: var(--nagi-yuki);
 
-  /* zinc-50 */
-  --popover-foreground: oklch(0.985 0 0);
+  --popover: var(--nagi-kumo);
 
-  /* zinc-800 */
-  --accent: oklch(0.274 0.006 286.033);
+  --popover-foreground: var(--nagi-yuki);
+
+  --accent: var(--nagi-iwa);
 
   --accent-muted: color-mix(in oklab, var(--accent) 20%, transparent);
 
-  /* zinc-50 */
-  --accent-foreground: oklch(0.985 0 0);
+  --accent-foreground: var(--nagi-yuki);
 
-  /* zinc-800 */
-  --border: oklch(0.274 0.006 286.033);
+  --border: var(--nagi-iwa);
 
   /* --line: color-mix(in oklab, var(--border) 64%, var(--background)); */
 
-  --input: lab(100% 0 0 / 0.15);
+  --input: color-mix(in oklab, var(--nagi-shiro) 15%, transparent);
 
-  /* zinc-500 */
-  --ring: oklch(0.552 0.016 285.938);
+  --ring: var(--nagi-suna);
 
-  /* green-500 */
-  --success: oklch(0.723 0.219 149.579);
+  --success: var(--nagi-take);
 
-  /* red-700 */
-  --destructive: oklch(0.505 0.213 27.518);
+  --destructive: var(--nagi-beni);
 
-  /* blue-500 */
-  --link: oklch(0.623 0.214 259.815);
+  --link: var(--nagi-kori);
 
-  --dimension: color-mix(
-    in oklab,
-    oklch(37% 0.013 285.805) 80%,
-    var(--background)
-  );
-  --dimension-foreground: oklch(37% 0.013 285.805);
+  --dimension: color-mix(in oklab, var(--nagi-kiri) 80%, var(--background));
+  --dimension-foreground: var(--nagi-kiri);
 
-  /* zinc-900 */
-  --surface: oklch(0.21 0.006 285.885);
+  --surface: var(--nagi-kumo);
 
-  /* zinc-50 */
-  --surface-foreground: oklch(0.985 0 0);
+  --surface-foreground: var(--nagi-yuki);
 
   --code: var(--background);
   --code-foreground: var(--foreground);
-  --code-number: oklch(0.43 0 0);
-  --code-highlight: oklch(0.71 0.24 42.36 / 0.06);
+  --code-number: var(--nagi-suna);
+  --code-highlight: color-mix(in oklab, var(--nagi-kori) 6%, transparent);
 
-  /* zinc-50 */
-  --selection: oklch(0.985 0 0);
+  --selection: var(--nagi-kori);
 
-  /* zinc-950 */
-  --selection-foreground: oklch(0.141 0.005 285.823);
+  --selection-foreground: var(--nagi-umi);
 
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.552 0.016 285.938);
+  --sidebar: var(--nagi-kumo);
+  --sidebar-foreground: var(--nagi-yuki);
+  --sidebar-primary: var(--nagi-kori);
+  --sidebar-primary-foreground: var(--nagi-umi);
+  --sidebar-accent: var(--nagi-iwa);
+  --sidebar-accent-foreground: var(--nagi-yuki);
+  --sidebar-border: var(--nagi-iwa);
+  --sidebar-ring: var(--nagi-suna);
 
-  --chart-1: oklch(1 0 none);
-  --chart-2: oklch(0.73 0 none);
-  --chart-3: oklch(0.51 0 none);
-  --chart-4: oklch(0.39 0 none);
-  --chart-5: oklch(0.32 0 none);
-  --chart-background: oklch(0.141 0.005 285.823);
-  --chart-foreground: oklch(0.985 0 0);
-  --chart-foreground-muted: oklch(0.705 0.015 286.067);
-  --chart-crosshair: oklch(0.442 0.017 285.786);
-  --chart-tooltip-background: oklch(0.21 0.006 285.885);
-  --chart-tooltip-foreground: oklch(0.985 0 0);
-  --chart-tooltip-muted: oklch(0.705 0.015 286.067);
-  --chart-marker-background: oklch(0.25 0.01 260);
-  --chart-marker-border: oklch(0.4 0.01 260);
-  --chart-marker-foreground: oklch(0.9 0 0);
-  --chart-ring-background: oklch(0.35 0.01 260 / 0.25);
-  --chart-label: oklch(0.75 0.01 260);
+  --chart-1: var(--nagi-shiro);
+  --chart-2: var(--nagi-shimo);
+  --chart-3: var(--nagi-hai);
+  --chart-4: var(--nagi-suna);
+  --chart-5: var(--nagi-kiri);
+  --chart-background: var(--nagi-umi);
+  --chart-foreground: var(--nagi-yuki);
+  --chart-foreground-muted: var(--nagi-hai);
+  --chart-crosshair: var(--nagi-suna);
+  --chart-tooltip-background: var(--nagi-kumo);
+  --chart-tooltip-foreground: var(--nagi-yuki);
+  --chart-tooltip-muted: var(--nagi-hai);
+  --chart-marker-background: var(--nagi-kage);
+  --chart-marker-border: var(--nagi-kiri);
+  --chart-marker-foreground: var(--nagi-yuki);
+  --chart-ring-background: color-mix(
+    in oklab,
+    var(--nagi-iwa) 25%,
+    transparent
+  );
+  --chart-label: var(--nagi-shimo);
 
-  /* Arkanoid — hex because p5 1.x cannot parse oklch() */
-  --dk-background: #09090b;
-  --dk-foreground: #fafafa;
-  --dk-muted-foreground: #71717a;
-  --dk-brick: #71717a;
-  --dk-brick-highlight: rgba(255, 255, 255, 0.3);
-  --dk-brick-shadow: #3f3f46;
+  --dk-background: var(--nagi-umi);
+  --dk-foreground: var(--nagi-yuki);
+  --dk-muted-foreground: var(--nagi-suna);
+  --dk-brick: var(--nagi-suna);
+  --dk-brick-highlight: color-mix(in oklab, var(--nagi-shiro) 30%, transparent);
+  --dk-brick-shadow: var(--nagi-kiri);
 }
 
 @layer base {

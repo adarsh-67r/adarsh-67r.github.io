@@ -1,6 +1,5 @@
 import { z } from "zod"
 
-
 const eventSchema = z.object({
   name: z.enum([
     "copy_npm_command",

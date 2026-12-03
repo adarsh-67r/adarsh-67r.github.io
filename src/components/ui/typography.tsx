@@ -6,10 +6,7 @@ function Prose({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="prose"
-      className={cn(
-        "prose max-w-none prose-adarsh prose-zinc dark:prose-invert",
-        className
-      )}
+      className={cn("prose max-w-none prose-adarsh", className)}
       {...props}
     />
   )

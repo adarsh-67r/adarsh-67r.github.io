@@ -231,7 +231,7 @@ export function LLMCopyButtonWithViewOptions({
   return (
     <ButtonGroup>
       <LLMCopyButton markdownUrl={markdownUrl} />
-      <ButtonGroupSeparator className="border-y-4 border-secondary dark:bg-white/20 data-vertical:my-0" />
+      <ButtonGroupSeparator className="border-y-4 border-secondary dark:bg-shiro/20 data-vertical:my-0" />
       <ViewOptions markdownUrl={markdownUrl} isComponent={isComponent} />
     </ButtonGroup>
   )

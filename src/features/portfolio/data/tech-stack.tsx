@@ -1,4 +1,4 @@
-import { Terminal, Braces, Monitor, Rocket, Palette, Zap } from "lucide-react"
+import { Braces, Monitor, Palette, Rocket, Terminal, Zap } from "lucide-react"
 
 import {
   BunIcon,

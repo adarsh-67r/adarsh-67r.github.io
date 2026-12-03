@@ -1,7 +1,4 @@
-import {
-  BriefcaseBusinessIcon,
-  CodeXmlIcon,
-} from "lucide-react"
+import { BriefcaseBusinessIcon, CodeXmlIcon } from "lucide-react"
 
 import type { Experience } from "@/features/portfolio/types/experiences"
 
@@ -22,7 +19,8 @@ export const EXPERIENCES: Experience[] = [
         },
         employmentType: "Full-time",
         icon: <BriefcaseBusinessIcon />,
-        description: "Co-founding ARITHI — working on product, tech, and strategy.",
+        description:
+          "Co-founding ARITHI — working on product, tech, and strategy.",
         isExpanded: true,
       },
     ],
@@ -81,7 +79,8 @@ export const EXPERIENCES: Experience[] = [
         },
         employmentType: "Full-time",
         icon: <BriefcaseBusinessIcon />,
-        description: "Maths enthusiast, content writer and designer at Axiom — NIT Rourkela's math club.",
+        description:
+          "Maths enthusiast, content writer and designer at Axiom — NIT Rourkela's math club.",
       },
     ],
   },
@@ -101,7 +100,8 @@ export const EXPERIENCES: Experience[] = [
         },
         employmentType: "Part-time",
         icon: <CodeXmlIcon />,
-        description: "Automated the ISO build process (adopted by EndeavourOS). Developed and maintained packages; supported new users.",
+        description:
+          "Automated the ISO build process (adopted by EndeavourOS). Developed and maintained packages; supported new users.",
       },
     ],
   },

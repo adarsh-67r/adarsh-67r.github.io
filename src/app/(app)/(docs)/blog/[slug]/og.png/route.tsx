@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { ImageResponse } from "next/og"
 
+import { nagi } from "@/lib/nagi"
 import { getBlogPosts, getDocBySlug } from "@/features/doc/data/documents"
 
 // Rendered at build time to `/blog/<slug>/og.png`. A route with a `.png` name
@@ -31,22 +32,32 @@ export async function GET(
   const description = doc?.metadata.description ?? ""
 
   return new ImageResponse(
-    <div tw="flex h-full w-full bg-black text-zinc-50">
-      <div tw="absolute inset-y-0 left-12 flex w-px border border-zinc-800" />
-      <div tw="absolute inset-y-0 right-12 flex w-px border border-zinc-800" />
-      <div tw="absolute inset-x-0 top-12 flex h-px border border-zinc-800" />
-      <div tw="absolute inset-x-0 bottom-12 flex h-px border border-zinc-800" />
+    <div tw={`flex h-full w-full bg-[${nagi.umi}] text-[${nagi.yuki}]`}>
+      <div
+        tw={`absolute inset-y-0 left-12 flex w-px border border-[${nagi.iwa}]`}
+      />
+      <div
+        tw={`absolute inset-y-0 right-12 flex w-px border border-[${nagi.iwa}]`}
+      />
+      <div
+        tw={`absolute inset-x-0 top-12 flex h-px border border-[${nagi.iwa}]`}
+      />
+      <div
+        tw={`absolute inset-x-0 bottom-12 flex h-px border border-[${nagi.iwa}]`}
+      />
 
       <div
-        tw="absolute top-18 left-18 flex text-zinc-400"
+        tw={`absolute top-18 left-18 flex text-[${nagi.hai}]`}
         style={{ fontFamily: "GeistMono", fontSize: 28 }}
       >
         adarsh-67.is-a.dev
       </div>
 
-      <div tw="absolute inset-x-0 top-40 bottom-24 flex flex-col justify-end border-t-2 border-zinc-800">
+      <div
+        tw={`absolute inset-x-0 top-40 bottom-24 flex flex-col justify-end border-t-2 border-[${nagi.iwa}]`}
+      >
         <div
-          tw="border-t-2 border-b-2 border-zinc-800 px-18"
+          tw={`border-t-2 border-b-2 border-[${nagi.iwa}] px-18`}
           style={{
             fontFamily: "GeistSans",
             fontWeight: 600,
@@ -61,7 +72,7 @@ export async function GET(
 
         {description && (
           <div
-            tw="border-b-2 border-zinc-800 px-18 py-8 text-zinc-400"
+            tw={`border-b-2 border-[${nagi.iwa}] px-18 py-8 text-[${nagi.hai}]`}
             style={{
               fontFamily: "GeistMono",
               fontSize: 32,

@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react"
 
+import { nagi } from "@/lib/nagi"
+
 const SIZE = 64
 const SPEED = 1.3 // slow stroll — desktop walks ~1.5px/16ms, no rush to catch cursor
 const CURSOR_OFFSET = { x: -12, y: 40 }
@@ -110,24 +112,24 @@ function WalkSvg({ flip }: { flip: boolean }) {
       }}
       aria-hidden
     >
-      <rect x="5" y="15" width="6" height="1" fill="#000" opacity="0.3" />
+      <rect x="5" y="15" width="6" height="1" fill={nagi.yoru} opacity="0.3" />
       <g className="clawd-walk-bounce">
-        <g fill="#DE886D">
+        <g fill={nagi.sabi}>
           <rect x="5" y="5" width="6" height="7" />
           <g className="clawd-leg-front">
             <rect x="7" y="12" width="1" height="3" />
           </g>
           <g className="clawd-leg-back">
-            <rect x="9" y="12" width="1" height="3" fill="#C9775D" />
+            <rect x="9" y="12" width="1" height="3" fill={nagi.haoriSabi} />
           </g>
           <g className="clawd-arm-front">
             <rect x="5" y="8" width="1" height="2" />
           </g>
           <g className="clawd-arm-back">
-            <rect x="10" y="8" width="1" height="2" fill="#C9775D" />
+            <rect x="10" y="8" width="1" height="2" fill={nagi.haoriSabi} />
           </g>
         </g>
-        <g fill="#000">
+        <g fill={nagi.yoru}>
           <rect x="9" y="7" width="1" height="2" />
         </g>
       </g>
@@ -384,8 +386,14 @@ export default function ClawdFollowerCore() {
       if (dist > 8) {
         const step = Math.min(SPEED, dist)
         pos.current = {
-          x: clamp(pos.current.x + (dx / dist) * step, window.innerWidth - SIZE),
-          y: clamp(pos.current.y + (dy / dist) * step, window.innerHeight - SIZE),
+          x: clamp(
+            pos.current.x + (dx / dist) * step,
+            window.innerWidth - SIZE
+          ),
+          y: clamp(
+            pos.current.y + (dy / dist) * step,
+            window.innerHeight - SIZE
+          ),
         }
         if (Math.abs(dx) > 14) nextDir = dx > 0 ? "right" : "left"
         sync("walking", nextDir, true)

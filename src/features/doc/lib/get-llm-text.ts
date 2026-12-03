@@ -6,7 +6,6 @@ import remarkGfm from "remark-gfm"
 import remarkMdx from "remark-mdx"
 
 import { generator } from "@/lib/auto-type-table"
-
 import type { Doc } from "@/features/doc/types/document"
 
 const processor = remark()
