@@ -16,7 +16,7 @@ export const USER: User = {
   ],
   address: "Rourkela, Odisha, India",
   emailB64: "YWRhcnNoYW5zaHVtYW42QGdtYWlsLmNvbQ==",
-  website: "https://adarsh-67r.github.io",
+  website: "https://adarsh-67.is-a.dev",
   jobTitle: "Co-founder @ arithi.in",
   jobs: [
     {
@@ -30,8 +30,8 @@ export const USER: User = {
 - Co-founder of [ARITHI](https://arithi.in). Linux enthusiast, math enjoyer, and occasional contributor to open source projects.
 - Previously: Linux Specialist at [Axyl OS](https://github.com/axyl-os), GirlScript Summer of Code contributor.
 `,
-  avatar: "https://adarsh-67r.github.io/images/avatar.jpg",
-  ogImage: "https://adarsh-67r.github.io/images/avatar.jpg",
+  avatar: "https://adarsh-67.is-a.dev/images/avatar.jpg",
+  ogImage: "https://adarsh-67.is-a.dev/images/avatar.jpg",
   namePronunciationUrl: "",
   timeZone: "Asia/Kolkata",
   keywords: [

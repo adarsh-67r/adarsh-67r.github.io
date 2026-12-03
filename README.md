@@ -2,7 +2,7 @@
 
 My personal site and blog, built as a static site and deployed to GitHub Pages.
 
-→ Live site: [adarsh-67r.github.io](https://adarsh-67r.github.io)
+→ Live site: [adarsh-67.is-a.dev](https://adarsh-67.is-a.dev)
 
 ## Stack
 
@@ -20,7 +20,7 @@ My personal site and blog, built as a static site and deployed to GitHub Pages.
 - Command menu (<kbd>⌘</kbd> <kbd>K</kbd>)
 - Home page sections: GitHub contributions, GitHub stars, experience, education, projects, tech stack
 - SEO: JSON-LD, sitemap generated from blog posts, per-post Open Graph images rendered at build time
-- AI-ready with [`/llms.txt`](https://adarsh-67r.github.io/llms.txt)
+- AI-ready with [`/llms.txt`](https://adarsh-67.is-a.dev/llms.txt)
 
 ## Development
 

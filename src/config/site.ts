@@ -6,7 +6,7 @@ import { USER } from "@/features/portfolio/data/user"
 
 export const SITE_INFO = {
   name: USER.displayName,
-  url: process.env.NEXT_PUBLIC_APP_URL || "https://adarsh-67r.github.io",
+  url: process.env.NEXT_PUBLIC_APP_URL || "https://adarsh-67.is-a.dev",
   ogImage: USER.ogImage,
   description: USER.bio,
   keywords: USER.keywords,
@@ -45,5 +45,5 @@ export const SOURCE_CODE_GITHUB_URL = "https://github.com/adarsh-67r/adarsh-67r.
 export const SPONSORSHIP_URL = "https://github.com/sponsors/adarsh-67r"
 
 export const UTM_PARAMS = {
-  utm_source: "adarsh-67r.github.io",
+  utm_source: "adarsh-67.is-a.dev",
 }

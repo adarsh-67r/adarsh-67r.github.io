@@ -41,7 +41,7 @@ export async function GET(
         tw="absolute top-18 left-18 flex text-zinc-400"
         style={{ fontFamily: "GeistMono", fontSize: 28 }}
       >
-        adarsh-67r.github.io
+        adarsh-67.is-a.dev
       </div>
 
       <div tw="absolute inset-x-0 top-40 bottom-24 flex flex-col justify-end border-t-2 border-zinc-800">

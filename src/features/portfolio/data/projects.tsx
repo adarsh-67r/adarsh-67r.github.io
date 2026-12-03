@@ -5,11 +5,11 @@ import type { Project } from "../types/projects"
 export const PROJECTS: Project[] = [
   {
     id: "adarsh-portfolio",
-    title: "adarsh-67r.github.io",
+    title: "adarsh-67.is-a.dev",
     period: {
       start: "01.2025",
     },
-    link: "https://adarsh-67r.github.io",
+    link: "https://adarsh-67.is-a.dev",
     skills: [
       "Next.js",
       "React",

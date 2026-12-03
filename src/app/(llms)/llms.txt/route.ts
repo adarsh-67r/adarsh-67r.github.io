@@ -4,7 +4,7 @@ import { markdownResponse } from "@/lib/markdown-response"
 
 const allPosts = getBlogPosts()
 
-const content = `# adarsh-67r.github.io
+const content = `# adarsh-67.is-a.dev
 
 > A pixel-perfect dev portfolio.
 

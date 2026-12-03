@@ -11,7 +11,7 @@ import packageJson from "../../package.json"
 
 // Not derived from `SITE_INFO.url`: that follows `NEXT_PUBLIC_APP_URL` and
 // would read `localhost` in dev.
-const SITE_TITLE = "adarsh-67r.github.io"
+const SITE_TITLE = "adarsh-67.is-a.dev"
 
 const SITE_SUBTITLE = packageJson.description
 
