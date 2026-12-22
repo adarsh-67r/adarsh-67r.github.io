@@ -5,12 +5,10 @@ import { cn } from "@/lib/utils"
 import { SiteFooterInteractiveLogotype } from "@/components/site-footer-brand"
 import { SOCIAL } from "@/features/portfolio/data/social-links"
 
-// Imported here rather than through `@/config/site`, which client components
-// pull in, to keep the manifest out of client bundles.
+// Keep package.json out of client bundles that import @/config/site.
 import packageJson from "../../package.json"
 
-// Not derived from `SITE_INFO.url`: that follows `NEXT_PUBLIC_APP_URL` and
-// would read `localhost` in dev.
+// Show the production domain even in local and preview builds.
 const SITE_TITLE = "adarsh-67.is-a.dev"
 
 const SITE_SUBTITLE = packageJson.description
@@ -28,85 +26,48 @@ export function SiteFooterCad() {
 
   return (
     <footer className="max-w-screen overflow-x-clip px-2">
-      <div className="mx-auto border-x border-x-line group-has-data-[slot=layout-wide]/layout:container md:max-w-3xl">
+      <div className="mx-auto border-x border-x-line md:max-w-3xl">
         <div className="screen-line-top screen-line-bottom before:z-1">
           <div className="stripe-divider h-12" />
         </div>
 
         <div className="relative">
-          <div className="screen-line-bottom flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 px-4 py-3">
-            <span className="text-3xl/none font-medium text-background [-webkit-text-stroke:1px_var(--foreground)] [paint-order:stroke_fill]">
-              {SITE_TITLE}
-            </span>
-            <span className="text-sm text-muted-foreground">
-              {SITE_SUBTITLE}
-            </span>
+          <div className="screen-line-bottom flex flex-wrap items-baseline gap-x-4 gap-y-1 px-4 py-3 text-sm">
+            <span className="font-medium">{SITE_TITLE}</span>
+            <span className="text-muted-foreground">{SITE_SUBTITLE}</span>
           </div>
 
           <dl className="grid grid-cols-2 gap-px bg-line font-mono md:grid-cols-4">
             <Field label="Crafted by">
-              <a
-                className="link-underline"
-                href={githubLink.href}
-                target="_blank"
-                rel="noopener"
-              >
+              <FooterLink href={githubLink.href}>
                 {githubLink.handle}
-              </a>
+              </FooterLink>
             </Field>
 
             <Field label="Build">
               <BuildValue build={build} />
             </Field>
 
-            <Field label="Date">
+            <Field label="Build date">
               <time dateTime={build.date}>{build.date}</time>
             </Field>
 
             <Field label="Deployed on">GitHub Pages</Field>
 
             <Field label="Source code">
-              <a
-                className="link-underline"
-                href={SOURCE_CODE_GITHUB_URL}
-                target="_blank"
-                rel="noopener"
-              >
-                GitHub
-              </a>
+              <FooterLink href={SOURCE_CODE_GITHUB_URL}>GitHub</FooterLink>
             </Field>
 
             <Field label="License">
-              <a
-                className="link-underline"
-                href={LICENSE.url}
-                target="_blank"
-                rel="noopener"
-              >
-                {LICENSE.name}
-              </a>
+              <FooterLink href={LICENSE.url}>{LICENSE.name}</FooterLink>
             </Field>
 
             <Field label="Typeface">
-              <a
-                className="link-underline"
-                href="https://vercel.com/font"
-                target="_blank"
-                rel="noopener"
-              >
-                Geist
-              </a>
+              <FooterLink href="https://vercel.com/font">Geist</FooterLink>
             </Field>
 
             <Field label="For agents">
-              <a
-                className="link-underline"
-                href="/llms.txt"
-                target="_blank"
-                rel="noopener"
-              >
-                llms.txt
-              </a>
+              <FooterLink href="/llms.txt">llms.txt</FooterLink>
             </Field>
 
             <Field className="col-span-2" label="Stack">
@@ -117,18 +78,11 @@ export function SiteFooterCad() {
               </ul>
             </Field>
 
-            <Field className="col-span-2" label="Links">
+            <Field className="col-span-2" label="Social">
               <ul className="flex flex-col gap-1">
                 {links.map((link) => (
                   <li key={link.title}>
-                    <a
-                      className="link-underline"
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener"
-                    >
-                      {link.title}
-                    </a>
+                    <FooterLink href={link.href}>{link.title}</FooterLink>
                   </li>
                 ))}
               </ul>
@@ -145,20 +99,27 @@ export function SiteFooterCad() {
   )
 }
 
+function FooterLink({
+  href,
+  children,
+}: {
+  href: string
+  children: React.ReactNode
+}) {
+  return (
+    <a className="link-underline" href={href} target="_blank" rel="noopener">
+      {children}
+    </a>
+  )
+}
+
 function BuildValue({ build }: { build: BuildInfo }) {
   if (!build.commitShortSha) {
     return <span className="text-muted-foreground">local</span>
   }
 
   return build.commitUrl ? (
-    <a
-      className="link-underline"
-      href={build.commitUrl}
-      target="_blank"
-      rel="noopener"
-    >
-      {build.commitShortSha}
-    </a>
+    <FooterLink href={build.commitUrl}>{build.commitShortSha}</FooterLink>
   ) : (
     build.commitShortSha
   )

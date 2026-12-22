@@ -3,24 +3,26 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react"
 import { copyToClipboardWithEvent } from "@/utils/copy"
 import { useRouter } from "@bprogress/next/app"
-import { useTiks } from "@rexa-developer/tiks/react"
 import {
-  AwardIcon,
   BoxIcon,
-  BriefcaseBusinessIcon,
+  Briefcase08Icon,
+  CheckmarkBadge02Icon,
+  ComputerIcon,
   CornerDownLeftIcon,
-  DownloadIcon,
+  Download01Icon,
   FileTextIcon,
   GraduationCapIcon,
-  LayersIcon,
-  MonitorIcon,
-  MoonStarIcon,
+  Layers01Icon,
+  Moon02Icon,
+  NewsIcon,
   RssIcon,
   SquareDashedIcon,
-  SunMediumIcon,
+  Sun03Icon,
   TextInitialIcon,
-  TypeIcon,
-} from "lucide-react"
+  TypeOutlineIcon,
+} from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { useTiks } from "@rexa-developer/tiks/react"
 import { useTheme } from "next-themes"
 import { useHotkeys } from "react-hotkeys-hook"
 
@@ -45,7 +47,7 @@ import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
 
 import { AdarshMark, getMarkSVG } from "./adarsh-mark"
 import { getWordmarkSVG } from "./adarsh-wordmark"
-import { NewsIcon, SearchIcon } from "./icons"
+import { SearchIcon } from "./icons"
 import { Button } from "./ui/button"
 import { Kbd, KbdGroup } from "./ui/kbd"
 
@@ -75,7 +77,7 @@ const MENU_LINKS: CommandLinkItem[] = [
     title: "Blog",
     href: "/blog",
     kind: "page",
-    icon: <NewsIcon />,
+    icon: <HugeiconsIcon icon={NewsIcon} strokeWidth={1.75} />,
     shortcut: "GL",
   },
 ]
@@ -85,31 +87,31 @@ const PORTFOLIO_LINKS: CommandLinkItem[] = [
     title: "Hello",
     href: "/#hello",
     kind: "page",
-    icon: <TextInitialIcon />,
+    icon: <HugeiconsIcon icon={TextInitialIcon} strokeWidth={1.75} />,
   },
   {
     title: "Stack",
     href: "/#stack",
     kind: "page",
-    icon: <LayersIcon />,
+    icon: <HugeiconsIcon icon={Layers01Icon} strokeWidth={1.75} />,
   },
   {
     title: "Experience",
     href: "/#experience",
     kind: "page",
-    icon: <BriefcaseBusinessIcon />,
+    icon: <HugeiconsIcon icon={Briefcase08Icon} strokeWidth={1.75} />,
   },
   {
     title: "Education",
     href: "/#education",
     kind: "page",
-    icon: <GraduationCapIcon />,
+    icon: <HugeiconsIcon icon={GraduationCapIcon} strokeWidth={1.75} />,
   },
   {
     title: "Projects",
     href: "/#projects",
     kind: "page",
-    icon: <BoxIcon />,
+    icon: <HugeiconsIcon icon={BoxIcon} strokeWidth={1.75} />,
   },
   // Hidden with the home page section until there's something to list.
   ...(RECOGNITION.length > 0
@@ -118,7 +120,9 @@ const PORTFOLIO_LINKS: CommandLinkItem[] = [
           title: "Recognition",
           href: "/#recognition",
           kind: "page",
-          icon: <AwardIcon />,
+          icon: (
+            <HugeiconsIcon icon={CheckmarkBadge02Icon} strokeWidth={1.75} />
+          ),
         } satisfies CommandLinkItem,
       ]
     : []),
@@ -137,20 +141,20 @@ const OTHER_LINK_ITEMS: CommandLinkItem[] = [
     title: "Download vCard",
     href: "/vcard",
     kind: "command",
-    icon: <DownloadIcon />,
+    icon: <HugeiconsIcon icon={Download01Icon} strokeWidth={1.75} />,
   },
   {
     title: "llms.txt",
     href: "/llms.txt",
     kind: "link",
-    icon: <FileTextIcon />,
+    icon: <HugeiconsIcon icon={FileTextIcon} strokeWidth={1.75} />,
     openInNewTab: true,
   },
   {
     title: "RSS Feed",
     href: "/rss",
     kind: "link",
-    icon: <RssIcon />,
+    icon: <HugeiconsIcon icon={RssIcon} strokeWidth={1.75} />,
     openInNewTab: true,
   },
 ]
@@ -355,7 +359,9 @@ export function CommandMenu({
             <CommandLinkGroup
               heading="Blog"
               links={blogLinks}
-              fallbackIcon={<NewsIcon />}
+              fallbackIcon={
+                <HugeiconsIcon icon={NewsIcon} strokeWidth={1.75} />
+              }
               onLinkHighlight={handleLinkHighlight}
               onLinkSelect={handleOpenLink}
             />
@@ -384,7 +390,7 @@ export function CommandMenu({
                   handleCopyText(getWordmarkSVG(), "Logotype as SVG copied")
                 }}
               >
-                <TypeIcon />
+                <HugeiconsIcon icon={TypeOutlineIcon} strokeWidth={1.75} />
                 Copy Logotype as SVG
               </CommandMenuItem>
 
@@ -394,7 +400,7 @@ export function CommandMenu({
                 }}
                 onSelect={() => handleOpenLink("/blog/adarsh-brand")}
               >
-                <SquareDashedIcon />
+                <HugeiconsIcon icon={SquareDashedIcon} strokeWidth={1.75} />
                 Brand Guidelines
               </CommandMenuItem>
 
@@ -403,7 +409,7 @@ export function CommandMenu({
                   href="https://assets.adarsh-67r.github.io/adarsh-brand.zip"
                   download
                 >
-                  <DownloadIcon />
+                  <HugeiconsIcon icon={Download01Icon} strokeWidth={1.75} />
                   Download Brand Assets
                 </a>
               </CommandMenuItem>
@@ -415,7 +421,7 @@ export function CommandMenu({
                 onHighlight={handleCommandHighlight}
                 onSelect={createThemeHandler("light")}
               >
-                <SunMediumIcon />
+                <HugeiconsIcon icon={Sun03Icon} strokeWidth={1.75} />
                 Light
               </CommandMenuItem>
               <CommandMenuItem
@@ -423,7 +429,7 @@ export function CommandMenu({
                 onHighlight={handleCommandHighlight}
                 onSelect={createThemeHandler("dark")}
               >
-                <MoonStarIcon />
+                <HugeiconsIcon icon={Moon02Icon} strokeWidth={1.75} />
                 Dark
               </CommandMenuItem>
               <CommandMenuItem
@@ -431,7 +437,7 @@ export function CommandMenu({
                 onHighlight={handleCommandHighlight}
                 onSelect={createThemeHandler("system")}
               >
-                <MonitorIcon />
+                <HugeiconsIcon icon={ComputerIcon} strokeWidth={1.75} />
                 System
               </CommandMenuItem>
             </CommandGroup>
@@ -612,7 +618,7 @@ function CommandMenuFooter({
         <div className="flex items-center gap-2 max-sm:hidden">
           <span>{ENTER_ACTION_LABELS[selectedCommandKind ?? "page"]}</span>
           <Kbd>
-            <CornerDownLeftIcon />
+            <HugeiconsIcon icon={CornerDownLeftIcon} strokeWidth={1.75} />
           </Kbd>
         </div>
       </div>

@@ -41,7 +41,7 @@ export function ScrollToTop({
       onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}
       {...props}
     >
-      <ArrowUpIcon />
+      <ArrowUpIcon strokeWidth={1.75} />
     </Button>
   )
 }

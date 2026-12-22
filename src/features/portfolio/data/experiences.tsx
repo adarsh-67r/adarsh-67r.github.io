@@ -1,4 +1,5 @@
-import { BriefcaseBusinessIcon, CodeXmlIcon } from "lucide-react"
+import { Briefcase08Icon, CodeXmlIcon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
 
 import type { Experience } from "@/features/portfolio/types/experiences"
 
@@ -18,7 +19,7 @@ export const EXPERIENCES: Experience[] = [
           start: "03.2026",
         },
         employmentType: "Full-time",
-        icon: <BriefcaseBusinessIcon />,
+        icon: <HugeiconsIcon icon={Briefcase08Icon} strokeWidth={1.75} />,
         description:
           "Co-founding ARITHI — working on product, tech, and strategy.",
         isExpanded: true,
@@ -40,7 +41,7 @@ export const EXPERIENCES: Experience[] = [
           start: "05.2026",
         },
         employmentType: "Full-time",
-        icon: <CodeXmlIcon />,
+        icon: <HugeiconsIcon icon={CodeXmlIcon} strokeWidth={1.75} />,
         description: "Open source contributor to GirlScript SoC projects.",
       },
     ],
@@ -59,7 +60,7 @@ export const EXPERIENCES: Experience[] = [
           start: "08.2026",
         },
         employmentType: "Full-time",
-        icon: <CodeXmlIcon />,
+        icon: <HugeiconsIcon icon={CodeXmlIcon} strokeWidth={1.75} />,
         description: "Technical team member at E-Cell NIT Rourkela.",
       },
     ],
@@ -78,7 +79,7 @@ export const EXPERIENCES: Experience[] = [
           start: "02.2026",
         },
         employmentType: "Full-time",
-        icon: <BriefcaseBusinessIcon />,
+        icon: <HugeiconsIcon icon={Briefcase08Icon} strokeWidth={1.75} />,
         description:
           "Maths enthusiast, content writer and designer at Axiom — NIT Rourkela's math club.",
       },
@@ -99,7 +100,7 @@ export const EXPERIENCES: Experience[] = [
           end: "05.2022",
         },
         employmentType: "Part-time",
-        icon: <CodeXmlIcon />,
+        icon: <HugeiconsIcon icon={CodeXmlIcon} strokeWidth={1.75} />,
         description:
           "Automated the ISO build process (adopted by EndeavourOS). Developed and maintained packages; supported new users.",
       },
