@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react"
 import { nagi } from "@/lib/nagi"
 
 const SIZE = 64
-const SPEED = 1.3 // slow stroll — desktop walks ~1.5px/16ms, no rush to catch cursor
+const SPEED = 60 // px per second, a slow stroll at any refresh rate
 const CURSOR_OFFSET = { x: -12, y: 40 }
 
 // desktop idle brain, verbatim: renderer.js IDLE_PHASES + IDLE_DURATIONS
@@ -375,8 +375,12 @@ export default function ClawdFollowerCore() {
       }
     }, 9000)
 
-    const tick = () => {
-      nag.current *= 0.995 // calm down between chases
+    let lastFrame = performance.now()
+    const tick = (time: number) => {
+      // Capped so he doesn't jump after a stall or a hidden tab
+      const seconds = Math.min(Math.max(time - lastFrame, 0), 50) / 1000
+      lastFrame = time
+      nag.current *= 0.74 ** seconds // calm down between chases
       const dx = target.current.x - pos.current.x
       const dy = target.current.y - pos.current.y
       const dist = Math.hypot(dx, dy)
@@ -384,7 +388,7 @@ export default function ClawdFollowerCore() {
       let nextDir = dirRef.current
 
       if (dist > 8) {
-        const step = Math.min(SPEED, dist)
+        const step = Math.min(SPEED * seconds, dist)
         pos.current = {
           x: clamp(
             pos.current.x + (dx / dist) * step,

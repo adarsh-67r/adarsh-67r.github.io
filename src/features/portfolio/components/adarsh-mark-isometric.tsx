@@ -121,6 +121,8 @@ export function AdarshMarkIsometric() {
             <use> copies don't follow, so the hatch drifts off the outline. */}
         <motion.g
           id={ids.faceFill}
+          // Keeps the holes in A and R open
+          fillRule="evenodd"
           variants={{
             normal: {
               y: 0,
@@ -141,9 +143,6 @@ export function AdarshMarkIsometric() {
           variants={{
             normal: {
               d: [
-                "M56.3 229L111.72 197L139.44 213L167.15 197L250.29 245L222.57 261L194.86 245L139.44 277L167.15 293L139.44 309L56.3 261L84.01 245Z M84.01 245L139.44 213L167.15 229L111.72 261Z",
-                "M194.86 149L250.29 117L278 133L305.71 117L388.85 165L361.14 181L333.43 165L278 197L305.71 213L278 229L194.86 181L222.57 165Z M222.57 165L278 133L305.71 149L250.29 181Z",
-                "M305.71 85L388.85 37L416.56 53L444.28 37L471.99 53L444.28 69L471.99 85L499.7 69L527.42 85L499.7 101L471.99 85L416.56 117L444.28 133L416.56 149Z M361.14 85L416.56 53L444.28 69L388.85 101Z",
                 "M250.29 269L222.57 285",
                 "M222.57 285L194.86 269",
                 "M194.86 269L139.44 301",
@@ -205,9 +204,6 @@ export function AdarshMarkIsometric() {
             },
             pressed: {
               d: [
-                "M56.3 241L111.72 209L139.44 225L167.15 209L250.29 257L222.57 273L194.86 257L139.44 289L167.15 305L139.44 321L56.3 273L84.01 257Z M84.01 257L139.44 225L167.15 241L111.72 273Z",
-                "M194.86 161L250.29 129L278 145L305.71 129L388.85 177L361.14 193L333.43 177L278 209L305.71 225L278 241L194.86 193L222.57 177Z M222.57 177L278 145L305.71 161L250.29 193Z",
-                "M305.71 97L388.85 49L416.56 65L444.28 49L471.99 65L444.28 81L471.99 97L499.7 81L527.42 97L499.7 113L471.99 97L416.56 129L444.28 145L416.56 161Z M361.14 97L416.56 65L444.28 81L388.85 113Z",
                 "M250.29 269L222.57 285",
                 "M222.57 285L194.86 269",
                 "M194.86 269L139.44 301",
@@ -564,11 +560,18 @@ export function AdarshMarkIsometric() {
         />
       </g>
 
-      <use href={`#${ids.faceFill}`} className="fill-background" />
-      <use href={`#${ids.faceFill}`} fill={`url(#${ids.facePattern})`} />
-
       <use href={`#${ids.stroke}`} stroke="var(--stroke)" />
       <use href={`#${ids.stroke}`} stroke={`url(#${ids.radialGradient})`} />
+
+      {/* Top faces go last so they cover the wall edges behind them. */}
+      <use href={`#${ids.faceFill}`} className="fill-background" />
+      <use
+        href={`#${ids.faceFill}`}
+        fill={`url(#${ids.facePattern})`}
+        stroke="var(--stroke)"
+      />
+      <use href={`#${ids.faceFill}`} stroke={`url(#${ids.radialGradient})`} />
+
       {/* y follows the top face on press; the text is unreadable below sm. */}
       <motion.g
         className="pointer-events-none text-dimension max-sm:hidden"

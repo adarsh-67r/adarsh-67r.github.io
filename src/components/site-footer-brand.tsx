@@ -1,5 +1,6 @@
 "use client"
 
+import { useCallback, useState } from "react"
 import {
   motion,
   useMotionValue,
@@ -8,7 +9,50 @@ import {
   useTransform,
 } from "motion/react"
 
-const VIEWBOX_WIDTH = 896
+import {
+  Dimension,
+  DimensionExtensionLine,
+  DimensionLine,
+} from "@/components/dimension"
+
+const ROWS = [
+  ".XXX. ....X ..... .... ..... X....",
+  "X...X ....X ..... .... ..... X....",
+  "X...X .XXXX .XXX. X.XX .XXXX XXXX.",
+  "X...X X...X ....X XX.. X.... X...X",
+  "XXXXX X...X .XXXX X... .XXX. X...X",
+  "X...X X...X X...X X... ....X X...X",
+  "X...X X...X X...X X... ....X X...X",
+  "X...X .XXXX .XXXX X... XXXX. X...X",
+]
+
+const CELL = 32
+const VIEWBOX_WIDTH = ROWS[0].length * CELL
+const VIEWBOX_HEIGHT = ROWS.length * CELL
+
+const isFilled = (x: number, y: number) => ROWS[y]?.[x] === "X"
+
+const cells = ROWS.flatMap((row, y) =>
+  [...row].flatMap((_, x) => (isFilled(x, y) ? [{ x, y }] : []))
+)
+
+const GLYPHS_PATH = cells
+  .map(({ x, y }) => `M${x * CELL} ${y * CELL}h${CELL}v${CELL}h-${CELL}z`)
+  .join("")
+
+// Only edges facing an empty cell, so strokes have no inner seams.
+const OUTLINE_PATH = cells
+  .flatMap(({ x, y }) => {
+    const left = x * CELL
+    const top = y * CELL
+    return [
+      isFilled(x, y - 1) ? "" : `M${left} ${top}h${CELL}`,
+      isFilled(x, y + 1) ? "" : `M${left} ${top + CELL}h${CELL}`,
+      isFilled(x - 1, y) ? "" : `M${left} ${top}v${CELL}`,
+      isFilled(x + 1, y) ? "" : `M${left + CELL} ${top}v${CELL}`,
+    ]
+  })
+  .join("")
 
 export function SiteFooterInteractiveLogotype() {
   const shouldReduceMotion = useReducedMotion()
@@ -37,76 +81,91 @@ export function SiteFooterInteractiveLogotype() {
   }
 
   return (
-    <div className="screen-line-bottom after:z-1 after:bg-foreground/15">
-      <div
-        className="overflow-hidden"
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-      >
-        <div className="flex w-full translate-y-[37.5%] items-center justify-center">
-          <svg
-            className="container size-full"
-            viewBox="0 0 896 256"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <text
-              x="50%"
-              y="50%"
-              dominantBaseline="middle"
-              textAnchor="middle"
-              fontSize="160"
-              fontWeight="900"
-              fontFamily="var(--font-mono, monospace)"
-              letterSpacing="-0.05em"
-              fill="url(#paint0_linear_1145_73)"
-            >
-              ADARSH
-            </text>
-            <text
-              x="50%"
-              y="50%"
-              dominantBaseline="middle"
-              textAnchor="middle"
-              fontSize="160"
-              fontWeight="900"
-              fontFamily="var(--font-mono, monospace)"
-              letterSpacing="-0.05em"
+    <>
+      <div className="screen-line-top screen-line-bottom after:z-1 after:bg-foreground/15">
+        <div
+          className="pt-12"
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+        >
+          <div className="flex w-full justify-center">
+            <svg
+              className="container size-full"
+              viewBox={`-1 -1 ${VIEWBOX_WIDTH + 2} ${VIEWBOX_HEIGHT + 2}`}
               fill="none"
-              className="stroke-foreground/10"
-              strokeWidth="2"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden
             >
-              ADARSH
-            </text>
-            <defs>
-              <motion.linearGradient
-                id="paint0_linear_1145_73"
-                x1={gradientX1}
-                y1="1"
-                x2="448"
-                y2="257"
-                gradientUnits="userSpaceOnUse"
-              >
-                <stop
-                  offset="0.625"
-                  stopColor="var(--foreground)"
-                  stopOpacity="0"
-                />
-                <stop offset="1" stopColor="var(--foreground)" />
-              </motion.linearGradient>
-            </defs>
-          </svg>
+              <path d={GLYPHS_PATH} fill="url(#logotype-hatch)" />
+              {/* Clears the hatch under the translucent outline. */}
+              <path
+                d={OUTLINE_PATH}
+                className="stroke-background"
+                strokeWidth="2"
+              />
+              <path d={GLYPHS_PATH} fill="url(#logotype-gradient)" />
+              <path
+                d={OUTLINE_PATH}
+                className="stroke-foreground/15"
+                strokeWidth="2"
+              />
+              <defs>
+                <pattern
+                  id="logotype-hatch"
+                  width="8"
+                  height="8"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <path className="stroke-line" d="M-1 1l2-2M0 8l8-8M7 9l2-2" />
+                </pattern>
+                <motion.linearGradient
+                  id="logotype-gradient"
+                  x1={gradientX1}
+                  y1="0"
+                  x2={VIEWBOX_WIDTH / 2}
+                  // Past the baseline, so letters stay outlines until hovered
+                  y2={VIEWBOX_HEIGHT * 1.6}
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop
+                    offset="0.625"
+                    stopColor="var(--foreground)"
+                    stopOpacity="0"
+                  />
+                  <stop offset="1" stopColor="var(--foreground)" />
+                </motion.linearGradient>
+              </defs>
+            </svg>
+          </div>
         </div>
       </div>
 
-      <div
-        className="pointer-events-none absolute bottom-0 left-1/2 hidden h-px w-[50%] max-w-full -translate-x-1/2 dark:block"
-        style={{
-          background:
-            "linear-gradient(90deg, transparent 0%, color-mix(in oklab, var(--nagi-shimo) 30%, transparent) 50%, transparent 100%)",
-        }}
-        aria-hidden
-      />
-    </div>
+      <LogotypeWidthDimension />
+    </>
+  )
+}
+
+function LogotypeWidthDimension() {
+  const [width, setWidth] = useState(VIEWBOX_WIDTH)
+
+  const measureRef = useCallback((node: HTMLDivElement | null) => {
+    if (!node) return
+
+    const observer = new ResizeObserver(([entry]) => {
+      setWidth(Math.round(entry.borderBoxSize[0].inlineSize))
+    })
+    observer.observe(node)
+
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <Dimension ref={measureRef} className="relative container mx-auto h-8">
+      <DimensionExtensionLine className="top-1 bottom-0 left-0" />
+      <DimensionExtensionLine className="top-1 right-0 bottom-0" />
+      <DimensionLine className="absolute inset-x-0 bottom-0">
+        {width}
+      </DimensionLine>
+    </Dimension>
   )
 }
