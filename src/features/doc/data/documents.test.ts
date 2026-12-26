@@ -1,9 +1,8 @@
 import { describe, expect, it } from "vitest"
 
-import { findNeighbour } from "@/features/doc/data/documents"
-import type { Doc } from "@/features/doc/types/document"
+import { findNeighbour, getDocBySlug } from "@/features/doc/data/documents"
 
-const docs = [{ slug: "a" }, { slug: "b" }, { slug: "c" }] as unknown as Doc[]
+const docs = [{ slug: "a" }, { slug: "b" }, { slug: "c" }]
 
 describe("findNeighbour", () => {
   it("returns previous and next for a middle item", () => {
@@ -25,7 +24,7 @@ describe("findNeighbour", () => {
   })
 
   it("returns both null for a single-element list", () => {
-    const single = [{ slug: "only" }] as unknown as Doc[]
+    const single = [{ slug: "only" }]
     const result = findNeighbour(single, "only")
     expect(result.previous).toBeNull()
     expect(result.next).toBeNull()
@@ -35,5 +34,12 @@ describe("findNeighbour", () => {
     const result = findNeighbour(docs, "missing")
     expect(result.previous).toBeNull()
     expect(result.next).toBeNull()
+  })
+})
+
+describe("getDocBySlug", () => {
+  it("looks up a slug within the requested category", () => {
+    expect(getDocBySlug("welcome", "blog")?.slug).toBe("welcome")
+    expect(getDocBySlug("welcome", "components")).toBeUndefined()
   })
 })

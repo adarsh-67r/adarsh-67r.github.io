@@ -67,8 +67,12 @@ export const getAllDocs = cache(() => {
   )
 })
 
-export function getDocBySlug(slug: string) {
-  return getAllDocs().find((doc) => doc.slug === slug)
+export function getDocBySlug(slug: string, category?: string) {
+  return getAllDocs().find(
+    (doc) =>
+      doc.slug === slug &&
+      (category === undefined || doc.metadata.category === category)
+  )
 }
 
 export function getDocsByCategory(category: string) {
@@ -89,17 +93,15 @@ export function getComponentDocs() {
   return getDocsByCategory(COMPONENTS_CATEGORY)
 }
 
-export function findNeighbour(docs: Doc[], slug: string) {
-  const len = docs.length
+export function findNeighbour<T extends Pick<Doc, "slug">>(
+  docs: readonly T[],
+  slug: string
+) {
+  const index = docs.findIndex((doc) => doc.slug === slug)
+  if (index === -1) return { previous: null, next: null }
 
-  for (let i = 0; i < len; ++i) {
-    if (docs[i].slug === slug) {
-      return {
-        previous: i > 0 ? docs[i - 1] : null,
-        next: i < len - 1 ? docs[i + 1] : null,
-      }
-    }
+  return {
+    previous: docs[index - 1] ?? null,
+    next: docs[index + 1] ?? null,
   }
-
-  return { previous: null, next: null }
 }

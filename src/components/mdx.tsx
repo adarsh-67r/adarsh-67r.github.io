@@ -32,8 +32,6 @@ import {
   TabsTrigger,
 } from "@/components/ui/tabs"
 import { Code } from "@/components/ui/typography"
-import { CodeCollapsibleWrapper } from "@/components/code-collapsible-wrapper"
-import { ComponentSource } from "@/components/component-source"
 import { AutoTypeTable } from "@/features/doc/components/auto-type-table"
 
 import { Callout } from "./callout"
@@ -58,8 +56,6 @@ const components: MDXRemoteProps["components"] = {
   ...mdxCodeBlockComponents,
   code: Code,
 
-  ComponentSource,
-  CodeCollapsibleWrapper,
   CodeTabs,
   Callout,
   Steps: ({ className, ...props }: React.ComponentProps<"div">) => (
