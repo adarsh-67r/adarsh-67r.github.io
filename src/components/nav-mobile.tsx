@@ -36,7 +36,7 @@ export function NavMobile({ items }: { items: NavItem<Route>[] }) {
       <PopoverTrigger render={<NavMobileTrigger />} />
 
       <PopoverContent
-        className="w-48 rounded-xl p-1"
+        className="w-48 p-1"
         side="top"
         align="center"
         sideOffset={8}
@@ -55,7 +55,7 @@ export function NavMobile({ items }: { items: NavItem<Route>[] }) {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? "page" : undefined}
-                className="rounded-lg px-3 py-1.5 text-base aria-[current=page]:bg-accent"
+                className="px-3 py-1.5 text-base aria-[current=page]:bg-accent"
                 onClick={() => handleOpenChange(false)}
               >
                 {link.title}

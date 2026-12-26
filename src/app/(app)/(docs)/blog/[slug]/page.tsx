@@ -20,6 +20,7 @@ import { Prose } from "@/components/ui/typography"
 import { MDX } from "@/components/mdx"
 import { TOCInline } from "@/components/toc-inline"
 import { TOCMinimap } from "@/components/toc-minimap"
+import { DocHeader } from "@/features/doc/components/doc-header"
 import { DocKeyboardShortcuts } from "@/features/doc/components/doc-keyboard-shortcuts"
 import {
   DocContainer,
@@ -29,7 +30,6 @@ import {
   DocRightCol,
 } from "@/features/doc/components/doc-layout"
 import { LLMCopyButtonWithViewOptions } from "@/features/doc/components/doc-page-actions"
-import { DocPageRoot } from "@/features/doc/components/doc-page-root"
 import { DocShareMenu } from "@/features/doc/components/doc-share-menu"
 import {
   findNeighbour,
@@ -158,8 +158,8 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
         next={next ? (`/blog/${next.slug}` as Route) : null}
       />
 
-      <DocPageRoot>
-        <DocContainer>
+      <DocContainer>
+        <DocHeader>
           <div className="screen-line-bottom h-px" />
 
           <div className="flex items-center justify-between p-2 pl-4">
@@ -256,38 +256,36 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
 
           <h1
             data-slot="doc-title"
-            className="screen-line-bottom px-4 text-4xl font-medium tracking-tight text-balance"
+            className="screen-line-bottom px-4 text-3xl font-medium tracking-tight text-balance md:max-w-2xl"
           >
             {doc.metadata.title}
           </h1>
-        </DocContainer>
+        </DocHeader>
+      </DocContainer>
 
-        <DocGrid>
-          <DocLeftCol />
+      <DocGrid>
+        <DocLeftCol />
 
-          <DocContentCol>
-            <Prose className="px-(--page-padding) pt-8 [--page-padding:--spacing(4)]">
-              <p className="text-muted-foreground">
-                {doc.metadata.description}
-              </p>
+        <DocContentCol>
+          <Prose className="px-(--page-padding) pt-[1.25em] [--page-padding:--spacing(4)]">
+            <p className="text-muted-foreground">{doc.metadata.description}</p>
 
-              <TOCInline className="lg:hidden" items={toc} />
+            <TOCInline className="lg:hidden" items={toc} />
 
-              <div>
-                <MDX code={doc.content} />
-              </div>
-            </Prose>
-
-            <div className="screen-line-top h-4" />
-          </DocContentCol>
-
-          <DocRightCol>
-            <div className="sticky top-[calc(var(--doc-cols-top,0)+(--spacing(3)))] translate-x-2 opacity-0 in-data-doc-cols-ready:opacity-100">
-              <TOCMinimap items={toc} />
+            <div>
+              <MDX code={doc.content} />
             </div>
-          </DocRightCol>
-        </DocGrid>
-      </DocPageRoot>
+          </Prose>
+
+          <div className="screen-line-top h-4" />
+        </DocContentCol>
+
+        <DocRightCol>
+          <div className="sticky top-[calc(var(--doc-cols-top,0)+(--spacing(4)))] translate-x-2 opacity-0 in-data-doc-cols-ready:opacity-100">
+            <TOCMinimap items={toc} />
+          </div>
+        </DocRightCol>
+      </DocGrid>
     </>
   )
 }

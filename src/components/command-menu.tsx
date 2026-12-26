@@ -336,7 +336,7 @@ export function CommandMenu({
       <CommandDialog open={open} onOpenChange={setOpen}>
         <CommandMenuInput />
 
-        <div className="rounded-xl bg-background ring-1 ring-border">
+        <div className="bg-background ring-1 ring-border">
           <CommandList className="min-h-80 scroll-fade scroll-py-(--scroll-fade-size) scroll-fade-10">
             <CommandEmpty>No results found.</CommandEmpty>
 
@@ -612,7 +612,7 @@ function CommandMenuFooter({
     <>
       <div className="flex h-10" />
 
-      <div className="absolute inset-x-0 bottom-0 flex h-10 items-center justify-between gap-2 rounded-b-2xl px-4 text-xs font-medium">
+      <div className="absolute inset-x-0 bottom-0 flex h-10 items-center justify-between gap-2 px-4 text-xs font-medium">
         <AdarshMark className="size-6 text-muted-foreground" />
 
         <div className="flex items-center gap-2 max-sm:hidden">

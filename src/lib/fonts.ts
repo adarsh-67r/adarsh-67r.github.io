@@ -1,7 +1,7 @@
 import localFont from "next/font/local"
 import { GeistMono } from "geist/font/mono"
 import { GeistSans } from "geist/font/sans"
-import { GeistSerif } from "geist/font/serif"
+import { GeistSerif } from "geist/font/serif/variable"
 
 import { cn } from "@/lib/utils"
 
@@ -14,6 +14,7 @@ const fontHandwritten = localFont({
   src: "../assets/fonts/ChanhDaiNotes-Regular.woff2",
   weight: "400",
   display: "swap",
+  preload: false,
   variable: "--font-handwritten",
 })
 
