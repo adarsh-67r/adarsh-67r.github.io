@@ -5,8 +5,9 @@ export const EDUCATION: Education[] = [
     id: "nitrkl",
     school: "National Institute of Technology Rourkela",
     degree: "B.Tech",
+    fieldOfStudy: "Mining Engineering",
     period: {
-      start: "2025",
+      start: "08.2025",
     },
   },
 ]

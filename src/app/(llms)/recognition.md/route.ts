@@ -35,22 +35,16 @@ function formatCredential({ credential, date }: CredentialRecognition) {
   return `- [${credential.title}](${credential.credentialURL}): issued by ${credential.issuer} on ${date}`
 }
 
+function formatGroup(title: string, items: string[], separator: string) {
+  return items.length > 0
+    ? `\n## ${title} (${items.length})\n\n${items.join(separator)}\n`
+    : ""
+}
+
 const content = `# Recognition
 
-> Awards, certifications, and the trademarks and copyrights registered under my name. Newest first within each group.
-
-## Awards (${awards.length})
-
-${awards.map(formatAward).join("\n\n")}
-
-## Certifications (${certifications.length})
-
-${certifications.map(formatCredential).join("\n")}
-
-## Intellectual property (${intellectualProperty.length})
-
-${intellectualProperty.map(formatCredential).join("\n")}
-`
+> Awards and certifications. Newest first within each group.
+${formatGroup("Awards", awards.map(formatAward), "\n\n")}${formatGroup("Certifications", certifications.map(formatCredential), "\n")}${formatGroup("Intellectual property", intellectualProperty.map(formatCredential), "\n")}`
 
 export const revalidate = false
 export const dynamic = "force-static"

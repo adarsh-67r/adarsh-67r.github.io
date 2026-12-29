@@ -6,13 +6,13 @@ const allPosts = getBlogPosts()
 
 const content = `# adarsh-67.is-a.dev
 
-> A pixel-perfect dev portfolio.
+> Personal site of Adarsh, co-founder and CEO of ARITHI and B.Tech student at NIT Rourkela.
 
 - [About](${SITE_INFO.url}/about.md): A quick intro to me, my tech stack, and how to connect.
 - [Experience](${SITE_INFO.url}/experience.md): Highlights from my career and key roles I've taken on.
 - [Education](${SITE_INFO.url}/education.md): Where I studied, what I focused on, and what I built along the way.
 - [Projects](${SITE_INFO.url}/projects.md): Selected projects that show my skills and creativity.
-- [Recognition](${SITE_INFO.url}/recognition.md): Awards, certifications, and the trademarks and copyrights registered under my name.
+- [Recognition](${SITE_INFO.url}/recognition.md): Awards and certifications.
 
 - [Blog](${SITE_INFO.url}/blog.md): Every blog post, newest first, with publish dates.
 
